@@ -28,6 +28,7 @@
 #include "Sensor/CGRadSensSensor.h"
 #include "Sensor/RCWL9620Sensor.h"
 #include "Sensor/nullSensor.h"
+#include "Sensor/DS18B20Sensor.h"
 
 namespace graphics
 {
@@ -245,6 +246,15 @@ void EnvironmentTelemetryModule::i2cScanFinished(ScanI2C *i2cScanner)
 #if __has_include(<BH1750_WE.h>)
     addSensor<BH1750Sensor>(i2cScanner, ScanI2C::DeviceType::BH1750);
 #endif
+#if __has_include(<DallasTemperature.h>) && defined(DS18B20_PIN)
+    auto *ds18b20 = new DS18B20Sensor();
+    ds18b20->setup();
+    if (ds18b20->hasSensor()) {
+        sensors.push_front(ds18b20);
+    } else {
+        delete ds18b20;
+    }
+#endif
 
 #endif
 }
@@ -304,6 +314,7 @@ int32_t EnvironmentTelemetryModule::runOnce()
                 result = rak9154Sensor.runOnce();
 #endif
 #endif
+
         }
         // it's possible to have this module enabled, only for displaying values on the screen.
         // therefore, we should only enable the sensor loop if measurement is also enabled
@@ -580,6 +591,7 @@ bool EnvironmentTelemetryModule::getEnvironmentTelemetry(meshtastic_Telemetry *m
         hasSensor = true;
     }
 #endif
+
     return valid && hasSensor;
 }
 

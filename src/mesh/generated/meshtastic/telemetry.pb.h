@@ -119,7 +119,8 @@ typedef enum _meshtastic_TelemetrySensorType {
     /* MMC5983MA 3-Axis Digital Magnetic Sensor */
     meshtastic_TelemetrySensorType_MMC5983MA = 52,
     /* ICM-42607-P 6‑Axis IMU */
-    meshtastic_TelemetrySensorType_ICM42607P = 53
+    meshtastic_TelemetrySensorType_ICM42607P = 53,
+    meshtastic_TelemetrySensorType_DS18B20 = 54
 } meshtastic_TelemetrySensorType;
 
 /* Struct definitions */

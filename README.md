@@ -1,39 +1,26 @@
 <div align="center" markdown="1">
 
 <img src=".github/meshtastic_logo.png" alt="Meshtastic Logo" width="80"/>
-<h1>Meshtastic Firmware</h1>
+<h1>Fork of original Meshtastic Firmware with DS18B20 temperature sensor support</h1>
 
-![GitHub release downloads](https://img.shields.io/github/downloads/meshtastic/firmware/total)
-[![CI](https://img.shields.io/github/actions/workflow/status/meshtastic/firmware/main_matrix.yml?branch=master&label=actions&logo=github&color=yellow)](https://github.com/meshtastic/firmware/actions/workflows/ci.yml)
-[![CLA assistant](https://cla-assistant.io/readme/badge/meshtastic/firmware)](https://cla-assistant.io/meshtastic/firmware)
-[![Fiscal Contributors](https://opencollective.com/meshtastic/tiers/badge.svg?label=Fiscal%20Contributors&color=deeppink)](https://opencollective.com/meshtastic/)
-[![Vercel](https://img.shields.io/static/v1?label=Powered%20by&message=Vercel&style=flat&logo=vercel&color=000000)](https://vercel.com?utm_source=meshtastic&utm_campaign=oss)
 
-<a href="https://trendshift.io/repositories/5524" target="_blank"><img src="https://trendshift.io/api/badge/repositories/5524" alt="meshtastic%2Ffirmware | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/></a>
-
+[Original Meshtastic Firmware README.md here](README_original.md)
 </div>
 
-</div>
+## Precautions
+  
+  1. You must use 4.7kOhm pullup resistor between 3.3v and data contacts of DS18B20, be careful.
+  1. Only one thermal sensor per node supported because telemetry packet serialized via protobuf has only one field for thermal value. You can connect up to 8 sensors, but in telemetry will be used just first one.
+  1. Sensor resolution with 9 bits gives 0.5 degrees accuracy in cost of 94ms waiting in measuring, this is default in build settings. Look DallasTemperature::millisToWaitForConversion() for details. Higher values not recommended cause method getMetrics blocks whole firmware processing on this period. Parameter `-D DS18B20_RESOLUTION=##` used for that.
+  1. Default GPIO pin 5 is used for DS18B20, but you can choose another one in platformio.ini file changing parameter `-D DS18B20_PIN=5` according your board.
+  1. Only Heltec v3 and v4 tested at proof-of-concept moment, but you can create another profiles at `variants/esp32s3` directory.
+  1. This fork based on `v2.7.26.54e0d8d` release and there are no another versions in support.
+  1. You must enable telemetry module in node settings to see values from DS18B20 sent to mesh with `telemetry.environment_update_interval` in seconds.
+  1. This custom firmware making impossble OTA firmware updates from mainstream.
 
-<div align="center">
-	<a href="https://meshtastic.org">Website</a>
-	-
-	<a href="https://meshtastic.org/docs/">Documentation</a>
-</div>
-
-## Overview
-
-This repository contains the official device firmware for Meshtastic, an open-source LoRa mesh networking project designed for long-range, low-power communication without relying on internet or cellular infrastructure. The firmware supports various hardware platforms, including ESP32, nRF52, RP2040/RP2350, and Linux-based devices.
-
-Meshtastic enables text messaging, location sharing, and telemetry over a decentralized mesh network, making it ideal for outdoor adventures, emergency preparedness, and remote operations.
-
-### Get Started
-
-- 🔧 **[Building Instructions](https://meshtastic.org/docs/development/firmware/build)** – Learn how to compile the firmware from source.
-- ⚡ **[Flashing Instructions](https://meshtastic.org/docs/getting-started/flashing-firmware/)** – Install or update the firmware on your device.
-
-Join our community and help improve Meshtastic! 🚀
-
-## Stats
-
-![Alt](https://repobeats.axiom.co/api/embed/8025e56c482ec63541593cc5bd322c19d5c0bdcf.svg "Repobeats analytics image")
+## Build and burn into the board
+### Prepare
+  * Prepare your build environment (link to original Meshtastic Firmware README.md above)
+### Choose your variant and run command in PlatformIO Core CLI:
+  * `pio run -e heltec-v3-ds18b20 -t upload`
+  * `pio run -e heltec-v4-ds18b20 -t upload` 
