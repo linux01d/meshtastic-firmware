@@ -1,3 +1,5 @@
+#if DS18B20_PIN
+
 #include "DS18B20Sensor.h"
 #include "TelemetrySensor.h"
 
@@ -39,3 +41,4 @@ bool DS18B20Sensor::getMetrics(meshtastic_Telemetry *measurement)
     measurement->variant.environment_metrics.temperature = t;
     return true;
 }
+#endif

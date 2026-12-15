@@ -28,7 +28,9 @@
 #include "Sensor/CGRadSensSensor.h"
 #include "Sensor/RCWL9620Sensor.h"
 #include "Sensor/nullSensor.h"
+#if DS18B20_PIN
 #include "Sensor/DS18B20Sensor.h"
+#endif
 
 namespace graphics
 {
