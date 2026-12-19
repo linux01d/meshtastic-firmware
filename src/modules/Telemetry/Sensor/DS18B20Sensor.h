@@ -5,7 +5,7 @@
 #include <DallasTemperature.h>
 
 #ifndef DS18B20_PIN
-#define DS18B20_PIN 5
+#define DS18B20_PIN 45
 #endif
 #ifndef DS18B20_RESOLUTION
 #define DS18B20_RESOLUTION 9
